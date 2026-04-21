@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCERT Study Hub Ultimate</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI';
+  background: linear-gradient(135deg,#141e30,#243b55);
+  color: white;
+}
+
+/* LOGIN */
+#loginPage {
+  text-align: center;
+  margin-top: 100px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin: 5px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: gold;
+  cursor: pointer;
+}
+
+/* APP */
+#app { display: none; }
+
+header {
+  text-align: center;
+  padding: 15px;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+}
+
+.tabs button {
+  margin: 5px;
+}
+
+.section { display: none; padding: 15px; }
+.active { display: block; }
+
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 15px;
+}
+
+iframe {
+  width: 100%;
+  height: 400px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+<h2>🔐 Student Login</h2>
+<input type="text" id="name" placeholder="Enter Name"><br>
+<button onclick="login()">Enter</button>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<header>📚 NCERT Study Hub Ultimate</header>
+
+<div class="tabs">
+<button onclick="showTab('c11')">Class 11</button>
+<button onclick="showTab('c12')">Class 12</button>
+<button onclick="showTab('test')">Mock Test</button>
+<button onclick="showTab('result')">Result</button>
+</div>
+
+<!-- CLASS 11 -->
+<div id="c11" class="section active">
+<div class="card"><h3>Physics</h3>
+<iframe src="https://epathshala.nic.in/reader/webview?book=keph1"></iframe>
+</div>
+
+<div class="card"><h3>Chemistry</h3>
+<iframe src="https://epathshala.nic.in/reader/webview?book=kech1"></iframe>
+</div>
+
+<div class="card"><h3>Maths</h3>
+<iframe src="https://epathshala.nic.in/reader/webview?book=kemh1"></iframe>
+</div>
+</div>
+
+<!-- CLASS 12 -->
+<div id="c12" class="section">
+<div class="card"><h3>Physics</h3>
+<iframe src="https://epathshala.nic.in/reader/webview?book=leph1"></iframe>
+</div>
+
+<div class="card"><h3>Chemistry</h3>
+<iframe src="https://epathshala.nic.in/reader/webview?book=lech1"></iframe>
+</div>
+
+<div class="card"><h3>Maths</h3>
+<iframe src="https://epathshala.nic.in/reader/webview?book=lemh1"></iframe>
+</div>
+</div>
+
+<!-- MOCK TEST -->
+<div id="test" class="section">
+
+<div class="card">
+<p>Q1: Force formula?</p>
+<input id="q1">
+</div>
+
+<div class="card">
+<p>Q2: H2O?</p>
+<input id="q2">
+</div>
+
+<div class="card">
+<p>Q3: d/dx x²?</p>
+<input id="q3">
+</div>
+
+<button onclick="submitTest()">Submit</button>
+
+</div>
+
+<!-- RESULT -->
+<div id="result" class="section">
+<h2 id="scoreText"></h2>
+</div>
+
+</div>
+
+<script>
+
+function login(){
+  let name = document.getElementById('name').value;
+  if(name){
+    localStorage.setItem("user", name);
+    document.getElementById('loginPage').style.display = "none";
+    document.getElementById('app').style.display = "block";
+  }
+}
+
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function submitTest(){
+  let score = 0;
+
+  if(q1.value.toLowerCase()=="ma") score++;
+  if(q2.value.toLowerCase()=="water") score++;
+  if(q3.value=="2x") score++;
+
+  localStorage.setItem("score", score);
+  document.getElementById("scoreText").innerText = "Your Score: " + score + "/3";
+
+  showTab('result');
+}
+
+window.onload = function(){
+  let user = localStorage.getItem("user");
+  if(user){
+    document.getElementById('loginPage').style.display="none";
+    document.getElementById('app').style.display="block";
+  }
+
+  let savedScore = localStorage.getItem("score");
+  if(savedScore){
+    document.getElementById("scoreText").innerText = "Last Score: " + savedScore + "/3";
+  }
+}
+
+</script>
+
+</body>
+  </html>
